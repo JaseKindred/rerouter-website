@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10121a" media="(prefers-color-scheme: dark)">
+  <title>ReRouter — Private AI chat for iPhone and iPad</title>
+  <meta name="description" content="Run AI models on your iPhone or iPad with ReRouter. Chat offline without a ReRouter account and choose when to use web search or a cloud model.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ReRouter — Private AI. Anywhere.">
+  <meta property="og:description" content="Take AI chat offline on your iPhone or iPad. No ReRouter account required.">
+  <meta property="og:site_name" content="ReRouter">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- site-url:start -->
+  <link rel="canonical" href="https://rerouter.app/">
+  <meta property="og:url" content="https://rerouter.app/">
+  <meta property="og:image" content="https://rerouter.app/share.jpg">
+  <meta name="twitter:image" content="https://rerouter.app/share.jpg">
+  <!-- site-url:end -->
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ReRouter on iPhone answering a question about distant mountains. Private AI. Anywhere.">
+  <meta name="twitter:image:alt" content="ReRouter on iPhone answering a question about distant mountains. Private AI. Anywhere.">
+  <meta name="apple-itunes-app" content="app-id=6821763938">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="preload" as="font" href="fonts/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="fonts/instrument.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="ridges.webp" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ReRouter",
+    "operatingSystem": ["iOS", "iPadOS"],
+    "isAccessibleForFree": true,
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    "applicationCategory": "ProductivityApplication",
+    "description": "Private AI chat with downloadable models, offline answers, and optional web search.",
+    "installUrl": "https://apps.apple.com/app/id6821763938"
+  }
+  </script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+  <symbol id="apple" viewBox="0 0 24 24">
+    <path fill="currentColor" stroke="none" d="M17.06 12.56c-.03-2.72 2.22-4.05 2.32-4.11-1.27-1.86-3.25-2.11-3.95-2.13-1.66-.18-3.27.99-4.12.99-.86 0-2.16-.97-3.57-.94-1.81.03-3.5 1.08-4.43 2.71-1.91 3.31-.49 8.18 1.34 10.86.92 1.3 1.99 2.75 3.39 2.7 1.37-.05 1.88-.87 3.53-.87 1.64 0 2.12.87 3.55.84 1.47-.02 2.4-1.31 3.28-2.63a10.8 10.8 0 0 0 1.51-3.07c-.03-.01-2.82-1.08-2.85-4.35ZM14.36 4.57c.76-.92 1.28-2.17 1.14-3.44-1.1.05-2.47.76-3.26 1.67-.7.8-1.33 2.11-1.17 3.33 1.23.09 2.5-.63 3.29-1.56Z"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3.5"/><path d="M10 18.5h4"/></symbol>
+  <symbol id="offline" viewBox="0 0 24 24"><path d="m2 2 20 20M2 8q1.4-1.4 3.1-2.1M9.5 4.3Q16 3 22 8M5.4 11.6q1.7-1.6 4-2M14.6 9.6q2.3.4 4 2M8.8 15.2q3.2-3 6.4 0M12 19h.01"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2c3.5 2.5 6 3 8.5 3v6c0 5.4-3.6 9-8.5 11-4.9-2-8.5-5.6-8.5-11V5C6 5 8.5 4.5 12 2Z"/><path d="m8.5 12 2.4 2.5 4.8-5"/></symbol>
+  <symbol id="route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="3"/><circle cx="19" cy="6" r="3"/><path d="M8 18h10a3 3 0 0 0 0-6H6a3 3 0 0 1 0-6h10"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v7a2 2 0 0 0 2 2"/></symbol>
+  <symbol id="tablet" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M10 17h4"/></symbol>
+  <symbol id="laptop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M2 20h20"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+</svg>
+<a class="skip" href="#top">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="icon.png" alt="" width="40" height="40">ReRouter</a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu" hidden><span></span><span></span></button>
+    <nav id="navigation" aria-label="Main">
+      <a href="#routes">How it works</a>
+      <a href="#explore">App tour</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="pill get-app" href="#get">Get the app <svg aria-hidden="true"><use href="#download"/></svg></a>
+  </div>
+</header>
+<main id="top" tabindex="-1">
+  <section class="hero" aria-labelledby="headline">
+    <div class="wrap hero-inner">
+      <div class="intro">
+        <h1 id="headline">Private AI.<br><em>Anywhere.</em></h1>
+        <p class="lede">Chat offline with AI that runs on your iPhone or iPad. When you’re connected, search the web and check the sources behind each answer.</p>
+        <div class="actions">
+          <a class="store" href="https://apps.apple.com/app/id6821763938"><svg aria-hidden="true"><use href="#apple"/></svg><span>Download on the <b>App Store</b></span></a>
+          <span class="mac-availability"><svg aria-hidden="true"><use href="#laptop"/></svg>Mac coming soon</span>
+        </div>
+        <p class="assurance"><svg aria-hidden="true"><use href="#shield"/></svg>No ReRouter account required</p>
+      </div>
+      <div class="device" role="img" aria-label="ReRouter on iPhone explaining why distant mountains in a photo look blue.">
+        <div class="frame" aria-hidden="true">
+          <i class="power"></i><i class="volume"></i>
+          <div class="screen">
+            <div class="ios">
+              <strong>9:41</strong>
+              <div class="island"></div>
+              <svg viewBox="0 0 58 13" fill="currentColor" stroke="none">
+                <path d="M1 8h3v4H1zm4-2h3v6H5zm4-3h3v9H9zm4-2h3v11h-3zM20 4q7-6 14 0l-1.6 1.7q-5.4-4.5-10.8 0zm2.7 3q4.3-3.8 8.6 0l-1.6 1.7q-2.7-2.3-5.4 0zm2.7 2.9q1.6-1.4 3.2 0L27 12Z"/>
+                <rect x="38" y="2" width="17" height="9" rx="2.5" stroke="currentColor" fill="none" opacity=".55"/><rect x="39.5" y="3.5" width="14" height="6" rx="1.5"/><path d="M56.5 5q2 1.5 0 3Z"/>
+              </svg>
+            </div>
+            <picture>
+              <source srcset="hero-chat.webp" type="image/webp">
+              <img src="hero-chat.jpg" width="880" height="1912" alt="" fetchpriority="high">
+            </picture>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ul class="wrap highlights">
+    <li><svg aria-hidden="true"><use href="#offline"/></svg><div><strong>Works offline</strong><p>Download a model once and chat even without a signal.</p></div></li>
+    <li><svg aria-hidden="true"><use href="#shield"/></svg><div><strong>Private by design</strong><p>Your local model answers without sending your chat to a cloud provider.</p></div></li>
+    <li><svg aria-hidden="true"><use href="#route"/></svg><div><strong>Choose your model</strong><p>Use a downloaded model, connect to a Mac you own, or choose a cloud provider.</p></div></li>
+  </ul>
+
+  <section id="routes" class="section wrap">
+    <p class="label">How it works</p>
+    <h2>Where does your AI <em>run?</em></h2>
+    <div class="route-layout">
+      <div class="choices">
+        <details open name="routes" id="local">
+          <summary>On your device</summary>
+          <p>Download a model while you’re online, then select it. Your iPhone or iPad can keep answering questions without a connection. You can leave web search enabled.</p>
+        </details>
+        <details name="routes" id="mac">
+          <summary>Through Home Mac</summary>
+          <p>Use your iPhone or iPad to chat with a model running on your own Mac. Set up a compatible model server on the Mac and keep it awake and reachable. This connection works without the ReRouter Mac app.</p>
+        </details>
+        <details name="routes" id="cloud">
+          <summary>In the cloud</summary>
+          <p>Choose a cloud model to send the relevant parts of your conversation to OpenRouter and the model provider. This requires an internet connection. You can switch back to local chat at any time.</p>
+        </details>
+      </div>
+      <div class="diagram" aria-hidden="true" data-selected="local">
+        <div class="origin"><img src="icon.png" alt="" width="72" height="72"><span>Your prompt</span></div>
+        <svg viewBox="0 0 180 200" preserveAspectRatio="none">
+          <path class="local" d="M0 100H38C104 100 78 18 144 18H180"/>
+          <path class="mac" d="M0 100H180"/>
+          <path class="cloud" d="M0 100H38C104 100 78 182 144 182H180"/>
+        </svg>
+        <div class="endpoints">
+          <span class="local"><svg><use href="#phone"/></svg>On device</span>
+          <span class="mac"><svg><use href="#laptop"/></svg>Home Mac</span>
+          <span class="cloud"><svg viewBox="0 0 24 24"><path d="M6 19a5 5 0 1 1 0-10 6.3 6.3 0 0 1 12.5 1 4.5 4.5 0 0 1 0 9Z"/></svg>Cloud</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="explore" class="section wash">
+    <div class="wrap tour">
+      <div class="tour-copy">
+        <p class="label">App tour</p>
+        <h2>Inside <em>ReRouter.</em></h2>
+        <div class="tabs" role="group" aria-label="Choose a device" hidden>
+          <button type="button" data-device="iphone" aria-pressed="true"><svg aria-hidden="true"><use href="#phone"/></svg>iPhone</button>
+          <button type="button" data-device="ipad" aria-pressed="false"><svg aria-hidden="true"><use href="#tablet"/></svg>iPad</button>
+        </div>
+        <div class="story" aria-live="polite" aria-atomic="true">
+          <div data-step>
+            <h3>Ask about a photo</h3>
+            <p>Why do distant mountains look blue? Attach a photo and ask a vision model. With a local model, the photo stays on your device.</p>
+          </div>
+          <div data-step hidden>
+            <h3>Cook with what you packed</h3>
+            <p>Ask a downloaded model for a camp breakfast recipe. Web search can stay on. If a request needs the internet, ReRouter will tell you it’s offline.</p>
+          </div>
+          <div data-step hidden>
+            <h3>Check the sources</h3>
+            <p>When did Mount Rainier become a national park? Ask with web search on, then tap <strong>Sources</strong> to read the original National Park Service pages.</p>
+          </div>
+          <div data-step hidden>
+            <h3>Ask out loud</h3>
+            <p>Open Voice Mode and ask for a name for your hiking group. Talk through the suggestions without typing a word.</p>
+          </div>
+          <div data-step hidden>
+            <h3>Switch models</h3>
+            <p>Tap the model name at the top of a chat to switch between recent models. Choose <strong>Download models</strong> to find another one that fits your device.</p>
+          </div>
+          <div data-step hidden>
+            <h3>Read in Warm Ivory</h3>
+            <p>Turn your trail notes into a postcard. Warm Ivory pairs a soft background with serif type for reading longer replies.</p>
+          </div>
+        </div>
+        <div class="tour-controls" role="group" aria-label="App screenshots" hidden>
+          <button type="button" class="previous" aria-label="Previous screenshot"><svg aria-hidden="true"><use href="#next"/></svg></button>
+          <div class="positions"></div>
+          <button type="button" id="next-step" aria-label="Next screenshot"><svg aria-hidden="true"><use href="#next"/></svg></button>
+        </div>
+      </div>
+      <div class="preview">
+        <picture data-screen="iphone">
+          <source srcset="lead.webp" type="image/webp">
+          <img src="lead.jpg" width="660" height="1434" loading="lazy" alt="ReRouter on iPhone. A local model explains why the distant ridges in a photo look blue.">
+        </picture>
+        <picture data-screen="ipad" hidden>
+          <source srcset="ipad-private.webp" type="image/webp">
+          <img src="ipad-private.jpg" width="1600" height="1200" loading="lazy" alt="ReRouter on iPad. A local model explains why the distant ridges in a photo look blue.">
+        </picture>
+        <picture data-screen="iphone" hidden>
+          <source srcset="chat.webp" type="image/webp">
+          <img src="chat.jpg" width="660" height="1434" loading="lazy" alt="ReRouter on iPhone. A dark mode chat suggests maple pear oats for a camp breakfast.">
+        </picture>
+        <picture data-screen="ipad" hidden>
+          <source srcset="ipad-offline.webp" type="image/webp">
+          <img src="ipad-offline.jpg" width="1600" height="1200" loading="lazy" alt="ReRouter on iPad. A dark mode chat suggests maple pear oats for a camp breakfast.">
+        </picture>
+        <picture data-screen="iphone" hidden>
+          <source srcset="search.webp" type="image/webp">
+          <img src="search.jpg" width="660" height="1434" loading="lazy" alt="ReRouter on iPhone. The Sources sheet lists two National Park Service pages about Mount Rainier.">
+        </picture>
+        <picture data-screen="ipad" hidden>
+          <source srcset="ipad-search.webp" type="image/webp">
+          <img src="ipad-search.jpg" width="1600" height="1200" loading="lazy" alt="ReRouter on iPad. The Sources sheet lists two National Park Service pages about Mount Rainier.">
+        </picture>
+        <picture data-screen="iphone" hidden>
+          <source srcset="voice.webp" type="image/webp">
+          <img src="voice.jpg" width="660" height="1434" loading="lazy" alt="ReRouter on iPhone. Voice Mode listens to a question about naming a hiking group.">
+        </picture>
+        <picture data-screen="ipad" hidden>
+          <source srcset="ipad-voice.webp" type="image/webp">
+          <img src="ipad-voice.jpg" width="1600" height="1200" loading="lazy" alt="ReRouter on iPad. Voice Mode listens to a question about naming a hiking group.">
+        </picture>
+        <picture data-screen="iphone" hidden>
+          <source srcset="models.webp" type="image/webp">
+          <img src="models.jpg" width="660" height="1434" loading="lazy" alt="ReRouter on iPhone. The quick switch menu lists recent models and a Download models option.">
+        </picture>
+        <picture data-screen="ipad" hidden>
+          <source srcset="ipad-models.webp" type="image/webp">
+          <img src="ipad-models.jpg" width="1600" height="1200" loading="lazy" alt="ReRouter on iPad. The quick switch menu lists recent models and a Download models option.">
+        </picture>
+        <picture data-screen="iphone" hidden>
+          <source srcset="ivory.webp" type="image/webp">
+          <img src="ivory.jpg" width="660" height="1434" loading="lazy" alt="ReRouter on iPhone. A postcard about blue ridges and pear oats appears in the Warm Ivory theme.">
+        </picture>
+        <picture data-screen="ipad" hidden>
+          <source srcset="ipad-ivory.webp" type="image/webp">
+          <img src="ipad-ivory.jpg" width="1600" height="1200" loading="lazy" alt="ReRouter on iPad. A postcard about blue ridges and pear oats appears in the Warm Ivory theme.">
+        </picture>
+        <button type="button" id="enlarge" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+          Enlarge screenshot
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="fieldnotes">
+    <p class="label">Sample prompts</p>
+    <h2>Ideas to <em>try.</em></h2>
+    <div class="cards">
+      <article>
+        <h3 id="prompt-0">Pack for a trip</h3>
+        <blockquote>Turn these trip notes into a packing list. Separate what I’ll need on the plane from what I can check in my bag. [Paste notes]</blockquote>
+        <button type="button" class="clip" aria-describedby="prompt-0" hidden><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy prompt</span></button>
+      </article>
+      <article>
+        <h3 id="prompt-1">Read a manual</h3>
+        <blockquote>Look at page 4 of the attached manual. What do I need before I start? Give me a checklist and quote the line behind each item.</blockquote>
+        <button type="button" class="clip" aria-describedby="prompt-1" hidden><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy prompt</span></button>
+      </article>
+      <article>
+        <h3 id="prompt-2">Search the web</h3>
+        <blockquote>What are the opening hours for [museum] in [city] this Saturday? Check its official site for special hours and link to the source.</blockquote>
+        <button type="button" class="clip" aria-describedby="prompt-2" hidden><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy prompt</span></button>
+      </article>
+    </div>
+    <p role="status" id="clip-status"></p>
+  </section>
+
+  <section id="privacy" class="section privacy">
+    <div class="wrap">
+      <p class="label">Privacy</p>
+      <h2>Where your words <em>go.</em></h2>
+      <p class="policy-intro">A local model generates its reply on your device. Online features can make separate requests, even when the model runs locally.</p>
+      <table>
+        <caption class="visually-hidden">How ReRouter handles requests</caption>
+        <thead><tr><th scope="col">When you use</th><th scope="col">What gets sent</th><th scope="col">Where it goes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Local model</th><td>No chat content sent to an AI provider</td><td>Runs on your iPhone or iPad</td></tr>
+          <tr><th scope="row">Web search or page reading</th><td>A query or URL that may include details from your question</td><td>Search services or the site you visit</td></tr>
+          <tr><th scope="row">Model downloads</th><td>The model request and network information</td><td>The model host or delivery service</td></tr>
+          <tr><th scope="row">Home Mac</th><td>Relevant conversation context</td><td>Your own Mac</td></tr>
+          <tr><th scope="row">Cloud model</th><td>Conversation context and supported attachments</td><td>OpenRouter and your selected model provider</td></tr>
+        </tbody>
+      </table>
+      <a class="link" href="https://github.com/JaseKindred/rerouter-legal/blob/main/PRIVACY.md">Read the privacy policy <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+
+  <section id="faq" class="wrap section faq">
+    <div>
+      <p class="label">FAQ</p>
+      <h2>Good to <em>know.</em></h2>
+    </div>
+    <div>
+      <details><summary>Which devices can run ReRouter?</summary><p>ReRouter is free to download on iPhone with iOS 18 or later and iPad with iPadOS 18 or later. The models you can run locally depend on your device’s memory and available storage.</p></details>
+      <details><summary>Do I need an account?</summary><p>You can download a local model and chat without creating a ReRouter account.</p></details>
+      <details><summary>How do I chat without a signal?</summary><p>Download a model while you have an internet connection. Select that local model and start chatting. Try one of the <a href="#fieldnotes">sample prompts</a> with your own notes or documents.</p></details>
+      <details><summary>Can I leave web search on while offline?</summary><p>Yes. Your local model still works offline. If a question needs a live search, ReRouter will let you know it can’t access the internet. Try the lookup again when you’re connected.</p></details>
+      <details><summary>Do I have to use the cloud?</summary><p>No. Cloud models are optional. You can keep using a downloaded model even when you’re connected to the internet.</p></details>
+      <details><summary>How do I check a web answer?</summary><p>When a reply uses web search, tap <strong>Sources</strong> to open the pages behind the answer. You’ll need an internet connection to visit them.</p></details>
+      <!-- mac-release:start -->
+      <details><summary>Is ReRouter available on Mac?</summary><p>The standalone Mac app is coming soon. You can use ReRouter on iPhone and iPad today. To connect either device to a model running on your Mac, see <a href="#mac">Home Mac</a>.</p></details>
+      <!-- mac-release:end -->
+    </div>
+  </section>
+  <section id="get" class="get">
+    <img src="icon.png" width="74" height="74" alt="">
+    <h2>Take ReRouter <em>offline.</em></h2>
+    <div class="actions">
+      <a class="store" href="https://apps.apple.com/app/id6821763938"><svg aria-hidden="true"><use href="#apple"/></svg><span>Download on the <b>App Store</b></span></a>
+      <span class="mac-availability"><svg aria-hidden="true"><use href="#laptop"/></svg>Mac coming soon</span>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <div id="tip" class="tip-row">
+    <div>
+      <h2>Support <em>ReRouter.</em></h2>
+      <p>One-time tips help cover web search costs and keep ReRouter free.</p>
+    </div>
+    <!-- web-tip:start --><a class="tip-link" href="https://buymeacoffee.com/rerouter" rel="noreferrer" aria-label="Leave a tip via Buy Me a Coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.4a5.5 5.5 0 0 0 0-7.8Z"/></svg>Leave a tip</a><!-- web-tip:end -->
+  </div>
+  <a class="brand" href="#top"><img src="icon.png" alt="" width="40" height="40">ReRouter</a>
+  <nav aria-label="Footer">
+    <a href="https://apps.apple.com/app/id6821763938">App Store</a>
+    <a href="https://github.com/JaseKindred/rerouter-legal/blob/main/PRIVACY.md">Privacy</a>
+    <a href="https://github.com/JaseKindred/rerouter-legal">Support</a>
+  </nav>
+  <small>© 2026 ReRouter</small>
+</footer>
+
+<dialog id="screenshot" aria-label="Enlarged app screenshot">
+  <div class="viewer-tools">
+    <span aria-live="polite"></span>
+    <button class="previous" type="button" aria-label="Previous screenshot"><svg aria-hidden="true"><use href="#next"/></svg></button>
+    <button class="forward" type="button" aria-label="Next screenshot"><svg aria-hidden="true"><use href="#next"/></svg></button>
+    <button class="zoom" type="button" aria-label="Zoom in"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8"/><path class="plus" d="M10 6v8"/></svg></button>
+    <button class="dismiss" type="button" aria-label="Close screenshot"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div class="viewer-image" tabindex="0" role="group" aria-label="Screenshot"></div>
+</dialog>
+</body>
+</html>
